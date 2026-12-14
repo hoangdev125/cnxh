@@ -1,7 +1,7 @@
 (() => {
-  const CHAPTERS = window.CNXH_CHAPTERS || [];
-  const QUESTIONS = window.CNXH_QUESTIONS || [];
-  const STORAGE_KEY = "cnxh_quiz_state_v1";
+  const CHAPTERS = window.PLDC_CHAPTERS || [];
+  const QUESTIONS = window.PLDC_QUESTIONS || [];
+  const STORAGE_KEY = "pldc_quiz_state_v1";
 
   // Persistent user state
   let userState = loadState();
@@ -109,7 +109,7 @@
     container.innerHTML = "";
 
     const items = [
-      { key: "all", label: "Tất cả 7 chương (Tổng hợp)", count: QUESTIONS.length },
+      { key: "all", label: "Tất cả chương (Tổng hợp)", count: QUESTIONS.length },
       { key: "wrong", label: "Ôn lại các câu làm sai", count: userState.wrongIds.length },
       { key: "bookmarked", label: "Ôn lại các câu đã đánh dấu", count: userState.bookmarkedIds.length },
       ...CHAPTERS.map((c) => ({
